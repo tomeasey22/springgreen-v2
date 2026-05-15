@@ -11,22 +11,28 @@ interface HeroProps {
 
 export default function Hero({ heading, subheading, phone }: HeroProps) {
   return (
-    <section id="home" className="relative min-h-dvh flex items-end overflow-hidden">
-      {/* Background image + overlay */}
+    <section id="home" className="relative min-h-dvh flex items-center overflow-hidden">
+
+      {/* Tiled bandana background */}
       <div
-        className="absolute inset-0 bg-cover bg-center scale-[1.04] animate-[heroZoom_9s_ease_forwards]"
+        className="absolute inset-0"
         style={{
-          backgroundImage: `
-            linear-gradient(to bottom, rgba(13,13,13,0.2) 0%, rgba(13,13,13,0.6) 55%, rgba(13,13,13,0.9) 100%),
-            url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=80')
-          `,
+          backgroundImage: `url('/images/bandana_divider.png')`,
+          backgroundRepeat: 'repeat',
+          backgroundSize: '740px auto',
         }}
       />
 
-      <div className="relative z-10 w-full px-5 pb-20 pt-8 flex flex-col items-center text-center
+      {/* Dark green overlay — keeps text readable, lets pattern show through */}
+      <div className="absolute inset-0 bg-green-deep/80" />
+
+      {/* Bottom fade to blend into next section */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-green-deep to-transparent" />
+
+      <div className="relative z-10 w-full px-5 pb-20 pt-32 flex flex-col items-center text-center
                       animate-[fadeUp_1s_0.3s_both]">
 
-        {/* Logo lockup */}
+        {/* Logo */}
         <h1 className="w-full max-w-xl md:max-w-2xl lg:max-w-4xl xl:max-w-5xl mx-auto">
           <Image
             src="/images/SG_Logo25_White.png"
@@ -39,9 +45,9 @@ export default function Hero({ heading, subheading, phone }: HeroProps) {
         </h1>
 
         {/* CTAs */}
-        <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center items-stretch mt-8 lg:mt-10 w-full max-w-xs sm:max-w-none">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center items-stretch mt-10 lg:mt-12 w-full max-w-xs sm:max-w-none">
           <Link href="#contact"
-            className="w-full sm:w-auto text-center px-8 py-3.5 lg:px-10 lg:py-4 bg-green hover:bg-green-dark border-2 border-green hover:border-green-dark
+            className="w-full sm:w-auto text-center px-8 py-3.5 lg:px-10 lg:py-4 bg-terracotta hover:bg-rust border-2 border-terracotta hover:border-rust
                        text-cream font-condensed font-bold text-sm lg:text-base tracking-[0.14em] uppercase
                        transition-colors duration-300">
             Get a Free Quote
@@ -74,7 +80,6 @@ export default function Hero({ heading, subheading, phone }: HeroProps) {
       </div>
 
       <style jsx>{`
-        @keyframes heroZoom { to { transform: scale(1); } }
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(28px); }
           to   { opacity: 1; transform: translateY(0); }

@@ -10,7 +10,8 @@ import Testimonials  from '@/components/sections/Testimonials'
 import Gallery       from '@/components/sections/Gallery'
 import CtaBanner     from '@/components/sections/CtaBanner'
 import Contact       from '@/components/sections/Contact'
-import ScrollReveal  from '@/components/ui/ScrollReveal'
+import ScrollReveal    from '@/components/ui/ScrollReveal'
+import BandanaDivider  from '@/components/ui/BandanaDivider'
 
 // Revalidate every 60 seconds — so CMS changes go live quickly
 export const revalidate = 60
@@ -107,11 +108,17 @@ export default async function Home() {
           years={s.yearsTrading}
           projects={s.projectsCompleted}
         />
+        <BandanaDivider />
         <Services services={svcs} />
+        <BandanaDivider />
         <About settings={s} />
+        <BandanaDivider />
         <Process />
+        <BandanaDivider />
         <Testimonials testimonials={tms} />
+        <BandanaDivider />
         <Gallery images={gallery || []} />
+        <BandanaDivider />
         <CtaBanner phone={s.phone} />
         <Contact settings={s} />
       </main>
