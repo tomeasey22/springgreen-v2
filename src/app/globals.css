@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cabin: 'Cabin', sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-cabin);
+    background-color: #f6f8e9;
+    color: #1A1A1A;
+    overflow-x: hidden;
+  }
+
+  /* Brand double-rule — mirrors the logo's horizontal lines */
+  .brand-rule {
+    border: none;
+    height: 3px;
+    background: currentColor;
+    position: relative;
+    margin: 0.2rem 0;
+  }
+  .brand-rule::after {
+    content: '';
+    display: block;
+    height: 1px;
+    background: currentColor;
+    margin-top: 3px;
+  }
+}
+
+@layer utilities {
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /studio/
+
+Sitemap: https://springgreen-bchrqi9av-easey-web-dev.vercel.app/sitemap.xml
