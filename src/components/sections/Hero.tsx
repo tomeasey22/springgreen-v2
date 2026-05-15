@@ -13,13 +13,14 @@ export default function Hero({ heading, subheading, phone }: HeroProps) {
   return (
     <section id="home" className="relative min-h-dvh flex items-center overflow-hidden">
 
-      {/* Tiled bandana background */}
+      {/* Bandana background — full image, no tiling */}
       <div
         className="absolute inset-0"
         style={{
           backgroundImage: `url('/images/bandana_divider.png')`,
-          backgroundRepeat: 'repeat',
-          backgroundSize: '740px auto',
+          backgroundRepeat: 'no-repeat',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
         }}
       />
 
